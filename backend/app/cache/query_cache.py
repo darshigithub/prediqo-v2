@@ -51,6 +51,7 @@ class QueryCache:
         chart: Optional[dict[str, Any]] = None,
         insight: Optional[str] = None,
         timing: Optional[dict[str, Any]] = None,
+        follow_up_suggestions: Optional[list[str]] = None,
     ) -> None:
         cache_file = QUERY_CACHE_DIR / f"{query_hash}.json"
         entry = {
@@ -62,6 +63,7 @@ class QueryCache:
             "chart": chart,
             "insight": insight,
             "timing": timing or {},
+            "follow_up_suggestions": follow_up_suggestions or [],
         }
         try:
             with _lock:

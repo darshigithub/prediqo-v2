@@ -1,0 +1,39 @@
+{
+  "recommendation_id": "rec_9a6ccbd4",
+  "evaluation_id": "eval_da2ec367",
+  "scenario": "general",
+  "title": "Low-Margin Discount Interception Action Required",
+  "recommended_action": "Place order on Commercial Hold pending Category Manager pricing override or discount clawback.",
+  "description": "Rule triggered: profit_margin_percent (6.8) < 10.0 %.",
+  "priority": "critical",
+  "status": "approved",
+  "triggered_rule_ids": [
+    "rule_e017c099"
+  ],
+  "supporting_evidence": [
+    {
+      "field_name": "profit_margin_percent",
+      "source_type": "operational_fact",
+      "value": 6.8,
+      "unit": null,
+      "source_id": "user_input",
+      "source_label": "User Provided Operational Fact",
+      "timestamp": "2026-10-15T18:34:14.254911+00:00"
+    }
+  ],
+  "missing_evidence": [
+    "Failed to load prediction model 'model_ba20c1ca': 'ModelMetadata' object has no attribute 'get'",
+    "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: field 'model_mae' is not present in provided scenario data.",
+    "Rule 'Express Delivery SLA Escalation' not evaluable: Missing evidence: field 'predicted_value' is not present in provided scenario data."
+  ],
+  "uncertainty_notes": [
+    "Guidance notice: This recommendation is generated from deterministic business rules and statistical associations.",
+    "It does not guarantee improved operational or financial outcomes.",
+    "2 related rule(s) could not be evaluated due to missing evidence."
+  ],
+  "requires_approval": true,
+  "status_comment": "Approved by VIP Loyalty Manager: Assigned concierge tier-1 treatment.",
+  "updated_by": "operations_director",
+  "created_at": "2026-10-15T18:34:14.254825+00:00",
+  "updated_at": "2026-10-15T18:34:18.369254+00:00"
+}

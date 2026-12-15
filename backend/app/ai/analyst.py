@@ -21,6 +21,7 @@ from .openai_client import (
 )
 
 from .prompts import build_dataset_context
+from .suggestion_engine import generate_follow_up_suggestions
 from .query_planner import (
     ChartConfig,
     FilterSpec,
@@ -547,6 +548,7 @@ def process_question(
                 "parser_used": "ambiguity_resolver",
                 "timing": {"total_ms": int((time.perf_counter() - t_start) * 1000)},
                 "cache_hit": False,
+                "follow_up_suggestions": [f"Predict {c.name}" for c in matched_candidates[:3]],
             }
 
         chosen_candidate = matched_candidates[0] if len(matched_candidates) == 1 else (all_candidates[0] if all_candidates else None)
@@ -581,6 +583,11 @@ def process_question(
                 "parser_used": "prediction_router",
                 "timing": {"total_ms": int((time.perf_counter() - t_start) * 1000)},
                 "cache_hit": False,
+                "follow_up_suggestions": [
+                    f"Show top features for {chosen_candidate.name}",
+                    f"Train baseline model for {chosen_candidate.name}",
+                    "Show data summary",
+                ],
             }
 
     # 1. Attempt LLM generation if configured
@@ -665,6 +672,15 @@ def process_question(
         timing["total_ms"] = total_ms
         timing["cache_hit"] = True
 
+        cached_follow_ups = cached_entry.get("follow_up_suggestions")
+        if not cached_follow_ups:
+            cached_follow_ups = generate_follow_up_suggestions(
+                dataset=dataset,
+                question=clean_question,
+                query_plan=validated_plan,
+                result=cached_entry["result"],
+            )
+
         return {
             "question": clean_question,
             "query_plan": validated_plan.to_dict(),
@@ -676,6 +692,7 @@ def process_question(
             "parser_used": active_provider_name if used_ai else "deterministic",
             "timing": timing,
             "cache_hit": True,
+            "follow_up_suggestions": cached_follow_ups,
         }
 
     logger.info("QUERY_CACHE_MISS dataset_id=%s hash=%s", dataset_id, query_hash)
@@ -737,6 +754,14 @@ def process_question(
         "dimension": exec_result.get("dimension"),
     }
 
+    # 7.5 Generate contextual follow-up suggestions
+    follow_up_suggestions = generate_follow_up_suggestions(
+        dataset=dataset,
+        question=clean_question,
+        query_plan=validated_plan,
+        result=result_payload,
+    )
+
     # Store in Query Result Cache
     QueryCache.set(
         query_hash=query_hash,
@@ -746,6 +771,7 @@ def process_question(
         chart=chart_info,
         insight=insight,
         timing=timing_breakdown,
+        follow_up_suggestions=follow_up_suggestions,
     )
 
     # 8. Update Conversation Context
@@ -769,5 +795,6 @@ def process_question(
         "parser_used": active_provider_name if used_ai else "deterministic",
         "timing": timing_breakdown,
         "cache_hit": False,
+        "follow_up_suggestions": follow_up_suggestions,
     }
 

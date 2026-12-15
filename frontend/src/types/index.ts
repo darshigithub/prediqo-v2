@@ -199,6 +199,7 @@ export interface AIAnalyzeResponse {
     cache_hit?: boolean
   }
   cache_hit?: boolean
+  follow_up_suggestions?: string[]
 }
 
 
@@ -215,8 +216,19 @@ export interface ProvidersResponse {
   active_provider: string
 }
 
+export interface SuggestionCategoryItem {
+  id: string
+  category: string
+  question: string
+  description?: string
+  icon?: string
+}
+
 export interface AISuggestionsResponse {
   suggestions: string[]
+  categories?: SuggestionCategoryItem[]
+  dataset_id?: string
+  version?: number
 }
 
 export interface ChartSpec {

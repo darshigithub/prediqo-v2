@@ -1,0 +1,39 @@
+{
+  "recommendation_id": "rec_5cb47b44",
+  "evaluation_id": "eval_da2ec367",
+  "scenario": "general",
+  "title": "VIP Customer Order Acceleration Action Required",
+  "recommended_action": "Assign Dedicated VIP Client Concierge and apply zero-cost priority dispatch.",
+  "description": "Rule triggered: customer_lifetime_value (18450.0) >= 15000.0 $.",
+  "priority": "high",
+  "status": "approved",
+  "triggered_rule_ids": [
+    "rule_5be61f89"
+  ],
+  "supporting_evidence": [
+    {
+      "field_name": "customer_lifetime_value",
+      "source_type": "operational_fact",
+      "value": 18450.0,
+      "unit": null,
+      "source_id": "user_input",
+      "source_label": "User Provided Operational Fact",
+      "timestamp": "2026-10-15T18:34:14.254911+00:00"
+    }
+  ],
+  "missing_evidence": [
+    "Failed to load prediction model 'model_ba20c1ca': 'ModelMetadata' object has no attribute 'get'",
+    "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: field 'model_mae' is not present in provided scenario data.",
+    "Rule 'Express Delivery SLA Escalation' not evaluable: Missing evidence: field 'predicted_value' is not present in provided scenario data."
+  ],
+  "uncertainty_notes": [
+    "Guidance notice: This recommendation is generated from deterministic business rules and statistical associations.",
+    "It does not guarantee improved operational or financial outcomes.",
+    "2 related rule(s) could not be evaluated due to missing evidence."
+  ],
+  "requires_approval": true,
+  "status_comment": "Approved by Logistics Director: Authorized Priority Air freight dispatch upgrade.",
+  "updated_by": "operations_director",
+  "created_at": "2026-10-15T18:34:14.254825+00:00",
+  "updated_at": "2026-10-15T18:34:16.320745+00:00"
+}

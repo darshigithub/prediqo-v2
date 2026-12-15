@@ -1,0 +1,37 @@
+{
+  "recommendation_id": "rec_b79d1a0c",
+  "evaluation_id": "eval_23f0ada1",
+  "scenario": "general",
+  "title": "Express Delivery SLA Escalation Action Required",
+  "recommended_action": "Upgrade shipping courier to Priority Air Express and dispatch warehouse routing notification.",
+  "description": "Rule triggered: predicted_value (5.09 days) > 5.0 days.",
+  "priority": "high",
+  "status": "completed",
+  "triggered_rule_ids": [
+    "rule_c8123347"
+  ],
+  "supporting_evidence": [
+    {
+      "field_name": "predicted_value",
+      "source_type": "prediction",
+      "value": 5.09,
+      "unit": "days",
+      "source_id": "model_ba20c1ca",
+      "source_label": "Predicted Delivery_Days",
+      "timestamp": "2026-10-15T18:36:51.972752+00:00"
+    }
+  ],
+  "missing_evidence": [
+    "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: dynamic comparison target 'max_acceptable_error' is not available."
+  ],
+  "uncertainty_notes": [
+    "Guidance notice: This recommendation is generated from deterministic business rules and statistical associations.",
+    "It does not guarantee improved operational or financial outcomes.",
+    "1 related rule(s) could not be evaluated due to missing evidence."
+  ],
+  "requires_approval": true,
+  "status_comment": "Approved by Logistics Director: Authorized Priority Air freight dispatch upgrade",
+  "updated_by": "user",
+  "created_at": "2026-10-15T18:36:51.972702+00:00",
+  "updated_at": "2026-10-15T19:57:50.856329+00:00"
+}

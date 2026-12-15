@@ -1,0 +1,37 @@
+{
+  "recommendation_id": "rec_939d8d23",
+  "evaluation_id": "eval_23f0ada1",
+  "scenario": "general",
+  "title": "Low-Margin Discount Interception Action Required",
+  "recommended_action": "Place order on Commercial Hold pending Category Manager pricing override or discount clawback.",
+  "description": "Rule triggered: profit_margin_percent (6.8) < 10.0 %.",
+  "priority": "critical",
+  "status": "approved",
+  "triggered_rule_ids": [
+    "rule_e017c099"
+  ],
+  "supporting_evidence": [
+    {
+      "field_name": "profit_margin_percent",
+      "source_type": "operational_fact",
+      "value": 6.8,
+      "unit": null,
+      "source_id": "user_input",
+      "source_label": "User Provided Operational Fact",
+      "timestamp": "2026-10-15T18:36:51.972752+00:00"
+    }
+  ],
+  "missing_evidence": [
+    "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: dynamic comparison target 'max_acceptable_error' is not available."
+  ],
+  "uncertainty_notes": [
+    "Guidance notice: This recommendation is generated from deterministic business rules and statistical associations.",
+    "It does not guarantee improved operational or financial outcomes.",
+    "1 related rule(s) could not be evaluated due to missing evidence."
+  ],
+  "requires_approval": true,
+  "status_comment": "Approved by Commercial Margin Controller: Single-order promotion exception authorized.",
+  "updated_by": "operations_director",
+  "created_at": "2026-10-15T18:36:51.972702+00:00",
+  "updated_at": "2026-10-15T18:36:58.159753+00:00"
+}

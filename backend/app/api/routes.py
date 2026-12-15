@@ -28,7 +28,7 @@ from ..ai.analyst import process_question
 from ..ai.llm_client import list_available_providers
 from ..ai.openai_client import OpenAIConfigError, OpenAIServiceError
 from ..ai.query_validator import QueryValidationError
-from ..ai.suggestion_engine import get_dataset_suggestions
+from ..ai.suggestion_engine import generate_categorized_suggestions, get_dataset_suggestions
 from ..services.analyst import answer_question, execute_chart_spec
 from ..standardization.semantics import get_semantic_model
 from ..storage.dashboard_store import (
@@ -479,13 +479,25 @@ def ai_suggestions(dataset_id: str, provider: Optional[str] = None):
     meta = get_metadata(dataset_id)
     if meta and meta.get("columns"):
         suggestions = get_dataset_suggestions(meta)
-        return {"suggestions": suggestions}
+        categories = generate_categorized_suggestions(meta)
+        return {
+            "suggestions": suggestions,
+            "categories": categories,
+            "dataset_id": dataset_id,
+            "version": meta.get("version", 1),
+        }
 
     ds = get_dataset(dataset_id)
     if ds is None:
         raise HTTPException(404, "Dataset not found")
     suggestions = get_dataset_suggestions(ds)
-    return {"suggestions": suggestions}
+    categories = generate_categorized_suggestions(ds)
+    return {
+        "suggestions": suggestions,
+        "categories": categories,
+        "dataset_id": dataset_id,
+        "version": getattr(ds, "version", 1),
+    }
 
 
 # ---------- Dashboards ----------

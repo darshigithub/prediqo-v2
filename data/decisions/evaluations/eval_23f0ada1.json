@@ -1,0 +1,238 @@
+{
+  "evaluation_id": "eval_23f0ada1",
+  "scenario": "general",
+  "dataset_id": "ds_2efb2dc5",
+  "prediction_model_id": "model_ba20c1ca",
+  "forecast_model_id": null,
+  "operational_facts": {
+    "customer_lifetime_value": 18450.0,
+    "profit_margin_percent": 6.8
+  },
+  "total_rules_evaluated": 4,
+  "triggered_rules_count": 3,
+  "not_triggered_rules_count": 0,
+  "not_evaluable_rules_count": 1,
+  "rule_results": [
+    {
+      "rule_id": "rule_err_tolerance",
+      "rule_name": "Operational Error Tolerance Exceeded",
+      "status": "NOT_EVALUABLE",
+      "priority": "medium",
+      "field_name": "model_mae",
+      "operator": "gt",
+      "evaluated_value": 1.5165,
+      "threshold_value": "field:max_acceptable_error",
+      "evaluated_unit": null,
+      "threshold_unit": null,
+      "message": "Missing evidence: dynamic comparison target 'max_acceptable_error' is not available.",
+      "recommended_action": null,
+      "requires_approval": false,
+      "evidence_items": [
+        {
+          "field_name": "model_mae",
+          "source_type": "model_metric",
+          "value": 1.5165,
+          "unit": null,
+          "source_id": "model_ba20c1ca",
+          "source_label": "Trained Model LinearRegression Metric",
+          "timestamp": "2026-10-15T18:36:51.972752+00:00"
+        }
+      ]
+    },
+    {
+      "rule_id": "rule_c8123347",
+      "rule_name": "Express Delivery SLA Escalation",
+      "status": "TRIGGERED",
+      "priority": "high",
+      "field_name": "predicted_value",
+      "operator": "gt",
+      "evaluated_value": 5.09,
+      "threshold_value": 5.0,
+      "evaluated_unit": "days",
+      "threshold_unit": "days",
+      "message": "Rule triggered: predicted_value (5.09 days) > 5.0 days.",
+      "recommended_action": "Upgrade shipping courier to Priority Air Express and dispatch warehouse routing notification.",
+      "requires_approval": true,
+      "evidence_items": [
+        {
+          "field_name": "predicted_value",
+          "source_type": "prediction",
+          "value": 5.09,
+          "unit": "days",
+          "source_id": "model_ba20c1ca",
+          "source_label": "Predicted Delivery_Days",
+          "timestamp": "2026-10-15T18:36:51.972752+00:00"
+        }
+      ]
+    },
+    {
+      "rule_id": "rule_5be61f89",
+      "rule_name": "VIP Customer Order Acceleration",
+      "status": "TRIGGERED",
+      "priority": "high",
+      "field_name": "customer_lifetime_value",
+      "operator": "gte",
+      "evaluated_value": 18450.0,
+      "threshold_value": 15000.0,
+      "evaluated_unit": null,
+      "threshold_unit": "$",
+      "message": "Rule triggered: customer_lifetime_value (18450.0) >= 15000.0 $.",
+      "recommended_action": "Assign Dedicated VIP Client Concierge and apply zero-cost priority dispatch.",
+      "requires_approval": true,
+      "evidence_items": [
+        {
+          "field_name": "customer_lifetime_value",
+          "source_type": "operational_fact",
+          "value": 18450.0,
+          "unit": null,
+          "source_id": "user_input",
+          "source_label": "User Provided Operational Fact",
+          "timestamp": "2026-10-15T18:36:51.972752+00:00"
+        }
+      ]
+    },
+    {
+      "rule_id": "rule_e017c099",
+      "rule_name": "Low-Margin Discount Interception",
+      "status": "TRIGGERED",
+      "priority": "critical",
+      "field_name": "profit_margin_percent",
+      "operator": "lt",
+      "evaluated_value": 6.8,
+      "threshold_value": 10.0,
+      "evaluated_unit": null,
+      "threshold_unit": "%",
+      "message": "Rule triggered: profit_margin_percent (6.8) < 10.0 %.",
+      "recommended_action": "Place order on Commercial Hold pending Category Manager pricing override or discount clawback.",
+      "requires_approval": true,
+      "evidence_items": [
+        {
+          "field_name": "profit_margin_percent",
+          "source_type": "operational_fact",
+          "value": 6.8,
+          "unit": null,
+          "source_id": "user_input",
+          "source_label": "User Provided Operational Fact",
+          "timestamp": "2026-10-15T18:36:51.972752+00:00"
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "rec_b79d1a0c",
+      "evaluation_id": "eval_23f0ada1",
+      "scenario": "general",
+      "title": "Express Delivery SLA Escalation Action Required",
+      "recommended_action": "Upgrade shipping courier to Priority Air Express and dispatch warehouse routing notification.",
+      "description": "Rule triggered: predicted_value (5.09 days) > 5.0 days.",
+      "priority": "high",
+      "status": "pending_approval",
+      "triggered_rule_ids": [
+        "rule_c8123347"
+      ],
+      "supporting_evidence": [
+        {
+          "field_name": "predicted_value",
+          "source_type": "prediction",
+          "value": 5.09,
+          "unit": "days",
+          "source_id": "model_ba20c1ca",
+          "source_label": "Predicted Delivery_Days",
+          "timestamp": "2026-10-15T18:36:51.972752+00:00"
+        }
+      ],
+      "missing_evidence": [
+        "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: dynamic comparison target 'max_acceptable_error' is not available."
+      ],
+      "uncertainty_notes": [
+        "Guidance notice: This recommendation is generated from deterministic business rules and statistical associations.",
+        "It does not guarantee improved operational or financial outcomes.",
+        "1 related rule(s) could not be evaluated due to missing evidence."
+      ],
+      "requires_approval": true,
+      "status_comment": null,
+      "updated_by": "local_user",
+      "created_at": "2026-10-15T18:36:51.972702+00:00",
+      "updated_at": "2026-10-15T18:36:51.972702+00:00"
+    },
+    {
+      "recommendation_id": "rec_6d7af344",
+      "evaluation_id": "eval_23f0ada1",
+      "scenario": "general",
+      "title": "VIP Customer Order Acceleration Action Required",
+      "recommended_action": "Assign Dedicated VIP Client Concierge and apply zero-cost priority dispatch.",
+      "description": "Rule triggered: customer_lifetime_value (18450.0) >= 15000.0 $.",
+      "priority": "high",
+      "status": "pending_approval",
+      "triggered_rule_ids": [
+        "rule_5be61f89"
+      ],
+      "supporting_evidence": [
+        {
+          "field_name": "customer_lifetime_value",
+          "source_type": "operational_fact",
+          "value": 18450.0,
+          "unit": null,
+          "source_id": "user_input",
+          "source_label": "User Provided Operational Fact",
+          "timestamp": "2026-10-15T18:36:51.972752+00:00"
+        }
+      ],
+      "missing_evidence": [
+        "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: dynamic comparison target 'max_acceptable_error' is not available."
+      ],
+      "uncertainty_notes": [
+        "Guidance notice: This recommendation is generated from deterministic business rules and statistical associations.",
+        "It does not guarantee improved operational or financial outcomes.",
+        "1 related rule(s) could not be evaluated due to missing evidence."
+      ],
+      "requires_approval": true,
+      "status_comment": null,
+      "updated_by": "local_user",
+      "created_at": "2026-10-15T18:36:51.972702+00:00",
+      "updated_at": "2026-10-15T18:36:51.972702+00:00"
+    },
+    {
+      "recommendation_id": "rec_939d8d23",
+      "evaluation_id": "eval_23f0ada1",
+      "scenario": "general",
+      "title": "Low-Margin Discount Interception Action Required",
+      "recommended_action": "Place order on Commercial Hold pending Category Manager pricing override or discount clawback.",
+      "description": "Rule triggered: profit_margin_percent (6.8) < 10.0 %.",
+      "priority": "critical",
+      "status": "pending_approval",
+      "triggered_rule_ids": [
+        "rule_e017c099"
+      ],
+      "supporting_evidence": [
+        {
+          "field_name": "profit_margin_percent",
+          "source_type": "operational_fact",
+          "value": 6.8,
+          "unit": null,
+          "source_id": "user_input",
+          "source_label": "User Provided Operational Fact",
+          "timestamp": "2026-10-15T18:36:51.972752+00:00"
+        }
+      ],
+      "missing_evidence": [
+        "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: dynamic comparison target 'max_acceptable_error' is not available."
+      ],
+      "uncertainty_notes": [
+        "Guidance notice: This recommendation is generated from deterministic business rules and statistical associations.",
+        "It does not guarantee improved operational or financial outcomes.",
+        "1 related rule(s) could not be evaluated due to missing evidence."
+      ],
+      "requires_approval": true,
+      "status_comment": null,
+      "updated_by": "local_user",
+      "created_at": "2026-10-15T18:36:51.972702+00:00",
+      "updated_at": "2026-10-15T18:36:51.972702+00:00"
+    }
+  ],
+  "missing_evidence": [
+    "Rule 'Operational Error Tolerance Exceeded' not evaluable: Missing evidence: dynamic comparison target 'max_acceptable_error' is not available."
+  ],
+  "created_at": "2026-10-15T18:36:51.972702+00:00"
+}

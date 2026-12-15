@@ -108,6 +108,10 @@ def collect_evidence(
 
             model_data = PredictionService.get_model(req.prediction_model_id)
             if model_data:
+                if hasattr(model_data, "model_dump"):
+                    model_data = model_data.model_dump()
+                elif hasattr(model_data, "dict"):
+                    model_data = model_data.dict()
                 target_col = model_data.get("target_column")
                 unit_val = model_data.get("unit")
                 metrics = model_data.get("metrics", {})
@@ -191,6 +195,10 @@ def collect_evidence(
             from ..forecasting.service import ForecastingService
             fc_data = ForecastingService.get_model(req.forecast_model_id)
             if fc_data:
+                if hasattr(fc_data, "model_dump"):
+                    fc_data = fc_data.model_dump()
+                elif hasattr(fc_data, "dict"):
+                    fc_data = fc_data.dict()
                 pts = fc_data.get("points", [])
                 metrics = fc_data.get("metrics", {})
                 unit_val = fc_data.get("unit")

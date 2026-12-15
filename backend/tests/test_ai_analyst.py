@@ -332,3 +332,66 @@ def test_api_route_providers_endpoint():
     assert any(p["id"] == "groq" for p in data["providers"])
     assert any(p["id"] == "gemini" for p in data["providers"])
     assert any(p["id"] == "anthropic" for p in data["providers"])
+
+
+def test_categorized_suggestions_generation(setup_ecommerce_dataset):
+    """Categorized suggestion engine generates structured cards for 4 categories."""
+    from app.ai.suggestion_engine import generate_categorized_suggestions
+
+    ds = setup_ecommerce_dataset
+    categories = generate_categorized_suggestions(ds)
+    assert len(categories) == 4
+    cat_ids = [c["id"] for c in categories]
+    assert "metrics" in cat_ids
+    assert "trends" in cat_ids
+    assert "comparisons" in cat_ids
+    assert "quality" in cat_ids
+
+    for c in categories:
+        assert c["question"], f"Category {c['id']} must have a question"
+        assert c["description"], f"Category {c['id']} must have a description"
+        assert c["icon"], f"Category {c['id']} must have an icon"
+
+
+def test_categorized_suggestions_omits_missing_columns():
+    """If a dataset lacks date or category columns, suggestions depending on them are not generated."""
+    from app.ai.suggestion_engine import generate_categorized_suggestions
+
+    dataset_without_date = {
+        "dataset_id": "ds_no_date",
+        "columns": [
+            {"name": "record_id", "semantic_type": "ID", "business_role": "identifier"},
+            {"name": "value", "semantic_type": "MEASURE", "business_role": "revenue", "display_name": "Value"},
+        ]
+    }
+    cards = generate_categorized_suggestions(dataset_without_date)
+    card_ids = [c["id"] for c in cards]
+    assert "trends" not in card_ids, "Dataset without date column must not generate a trend card"
+    assert "comparisons" not in card_ids, "Dataset without category columns must not generate a comparison card"
+    assert "metrics" in card_ids
+
+
+def test_follow_up_suggestions_in_process_question(setup_ecommerce_dataset):
+    """process_question generates contextual follow-up suggestions in analytical responses."""
+    res = process_question("ds_ecommerce_test", "What is the total revenue?", allow_fallback=True)
+    assert "follow_up_suggestions" in res
+    assert 2 <= len(res["follow_up_suggestions"]) <= 3
+    # Follow-ups should be tailored
+    f_text = " ".join(res["follow_up_suggestions"]).lower()
+    assert "product" in f_text or "category" in f_text or "monthly" in f_text
+
+
+def test_api_suggestions_endpoint_returns_categories(setup_ecommerce_dataset):
+    """Test GET /api/ai/suggestions/{dataset_id} returns both flat suggestions and categorized cards."""
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    client = TestClient(app)
+    resp = client.get("/api/ai/suggestions/ds_ecommerce_test")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "suggestions" in data
+    assert "categories" in data
+    assert len(data["categories"]) >= 3
+    assert any(c["id"] == "metrics" for c in data["categories"])
+
